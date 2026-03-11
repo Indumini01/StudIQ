@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Portal | StudIQ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+      --glass: rgba(255, 255, 255, 0.15);
+      --accent-gold: #feca57;
+      --accent-green: #1dd1a1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    
+    html, body { 
+      height: 100vh; 
+      width: 100vw; 
+      overflow: hidden; 
+      display: flex;
+      flex-direction: column;
+      background: var(--primary-gradient);
+      color: white;
+    }
+
+    header { 
+      background: rgba(255, 255, 255, 0.1); 
+      backdrop-filter: blur(10px); 
+      padding: 15px 5%; 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { color: white; font-weight: 700; font-size: 1.4rem; text-decoration: none; }
+    .nav-links { list-style: none; display: flex; gap: 20px; }
+    .nav-links a { color: white; text-decoration: none; font-size: 0.85rem; opacity: 0.9; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      flex-grow: 1;
+      overflow: hidden;
+    }
+
+    .sidebar { 
+      background: rgba(0, 0, 0, 0.15); 
+      backdrop-filter: blur(10px);
+      padding: 30px 20px; 
+      border-right: 1px solid rgba(255, 255, 255, 0.1); 
+    }
+    .child-card {
+      background: var(--glass);
+      padding: 15px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .avatar { width: 45px; height: 45px; background: white; border-radius: 50%; color: #667eea; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+    .sidebar-menu { list-style: none; }
+    
+    /* Updated Sidebar Item Styling */
+    .sidebar-menu li { 
+      margin-bottom: 8px; 
+      border-radius: 10px; 
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .sidebar-menu li a {
+      display: block;
+      padding: 12px;
+      color: white;
+      text-decoration: none;
+      width: 100%;
+    }
+    .sidebar-menu li:hover { background: rgba(255, 255, 255, 0.1); transform: translateX(5px); }
+    .sidebar-menu li.active { background: white; }
+    .sidebar-menu li.active a { color: #667eea; font-weight: 600; }
+
+    .content { padding: 40px; overflow-y: auto; }
+    .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .parent-glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .mastery-item { margin-top: 15px; }
+    .bar-bg { background: #eee; height: 10px; border-radius: 10px; width: 100%; margin-top: 5px; }
+    .bar-fill { height: 100%; border-radius: 10px; background: var(--accent-green); }
+
+    .reward-box {
+      grid-column: span 2;
+      background: var(--accent-gold);
+      color: #333;
+      padding: 20px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .reward-btn { 
+      background: #333; color: white; border: none; padding: 10px 20px; 
+      border-radius: 10px; font-weight: 700; cursor: pointer; 
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="dashboard.html" class="logo">📘 StudIQ Parent</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="logout.html" style="color: #ff6b6b; font-weight: bold;">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main-grid">
+    <aside class="sidebar">
+      <div class="child-card">
+        <div class="avatar">JD</div>
+        <div>
+          <p style="font-weight: 600; font-size: 0.9rem;">John Doe</p>
+          <p style="font-size: 0.7rem; color: var(--accent-green);">● Learning Science</p>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="active">
+          <a href="parents.html"><i class="fa fa-chart-line"></i> Overview</a>
+        </li>
+        <li>
+          <a href="study-history.html"><i class="fa fa-history"></i> Study History</a>
+        </li>
+        <li>
+          <a href="privacy.html"><i class="fa fa-shield-halved"></i> Privacy Controls</a>
+        </li>
+        <li>
+          <a href="rewards.html"><i class="fa fa-trophy"></i> Rewards</a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <h2 style="margin-bottom: 25px;">Welcome back, Parent! 👋</h2>
+
+      <div class="card-row">
+        <div class="parent-glass-card">
+          <h3 style="color: #667eea;">Subject Mastery</h3>
+          <div class="mastery-item">
+            <div style="display:flex; justify-content: space-between;"><span>Mathematics</span><span>85%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+          </div>
+          <div class="mastery-item">
+            <div style="display:flex; justify-content: space-between;"><span>Science</span><span>42%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 42%; background: var(--accent-gold);"></div></div>
+          </div>
+        </div>
+
+        <div class="parent-glass-card" style="text-align: center;">
+          <h3 style="color: #667eea;">Focus Time</h3>
+          <p style="font-size: 3.5rem; font-weight: 700; margin: 10px 0;">14.2</p>
+          <p style="color: #777;">Total Hours this Week</p>
+        </div>
+
+        <div class="reward-box">
+          <div>
+            <h3 style="margin-bottom: 5px;">Weekly Achievement! 🏆</h3>
+            <p>Your child hit the 80% Math goal. Send a prize?</p>
+          </div>
+          <button class="reward-btn" onclick="alert('Reward sent to John! 🍕')">Send Pizza Prize</button>
+        </div>
+
+        <div class="parent-glass-card" style="grid-column: span 2;">
+          <h3 style="color: #667eea; margin-bottom: 15px;">Encourage your child</h3>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" placeholder="Write a message..." style="flex:1; padding: 12px; border-radius: 12px; border: 1px solid #ddd;">
+            <button style="background: #1dd1a1; color: white; border: none; padding: 10px 25px; border-radius: 12px; font-weight: 700; cursor: pointer;">Send</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

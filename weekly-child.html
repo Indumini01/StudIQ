@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Week | StudIQ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    
+    /* Force the page to never scroll */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    
+    html, body { 
+      height: 100vh; 
+      width: 100vw; 
+      overflow: hidden; /* This stops the main page from scrolling */
+      display: flex;
+      flex-direction: column;
+      background: var(--primary-gradient);
+    }
+
+    /* --- Navigation Bar --- */
+    header { 
+      background: rgba(255, 255, 255, 0.1); 
+      backdrop-filter: blur(10px); 
+      padding: 15px 5%; 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0; /* Prevents header from shrinking */
+    }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { color: white; font-weight: 700; font-size: 1.4rem; text-decoration: none; }
+    .nav-links { list-style: none; display: flex; gap: 20px; }
+    .nav-links a { color: white; text-decoration: none; font-size: 0.85rem; opacity: 0.9; }
+
+    /* --- Fixed Container --- */
+    .main-wrapper {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden; /* Keeps the outer container fixed */
+    }
+
+    .week-picker {
+      background: rgba(255,255,255,0.2); 
+      padding: 15px 25px; 
+      border-radius: 15px;
+      margin-bottom: 15px; 
+      display: flex; 
+      align-items: center; 
+      gap: 15px;
+      border: 1px solid rgba(255,255,255,0.3);
+      width: 100%;
+      max-width: 800px;
+      color: white;
+    }
+    select { padding: 8px; border-radius: 8px; border: none; outline: none; cursor: pointer; }
+
+    /* --- The Plan Card (Internal Scroll Only) --- */
+    .plan-card { 
+      background: white; 
+      color: #333; 
+      padding: 25px; 
+      border-radius: 25px; 
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 200px); /* Adjusts card height to fit screen */
+    }
+
+    .plan-card h2 { margin-bottom: 15px; text-align: center; color: #6c63ff; }
+
+    /* Only this area will scroll if there are too many items */
+    #day-list {
+      overflow-y: auto; 
+      padding-right: 10px;
+      flex-grow: 1;
+    }
+
+    /* Custom Scrollbar for a clean look */
+    #day-list::-webkit-scrollbar { width: 6px; }
+    #day-list::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+
+    .day-row { 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+      padding: 12px 0; 
+      border-bottom: 1px solid #eee; 
+    }
+    .day-name { width: 100px; font-weight: 700; color: #6c63ff; font-size: 0.9rem; }
+    input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 10px; font-size: 0.9rem; }
+    
+    .check-btn { 
+      background: #f0f0f0; border: none; padding: 10px; 
+      border-radius: 10px; cursor: pointer; transition: 0.3s; width: 40px;
+    }
+    .check-btn.done { background: #1dd1a1; color: white; }
+
+    .save-area { padding-top: 15px; flex-shrink: 0; }
+    .btn-save { 
+      width:100%; padding: 14px; background:#6c63ff; color:white; 
+      border:none; border-radius:12px; font-weight:700; cursor:pointer; 
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="dashboard.html" class="logo">📘 StudIQ Kids</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="auto-scheduling.html">Scheduler</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main-wrapper">
+    <div class="week-picker">
+      <i class="fa fa-calendar-alt"></i>
+      <label>Current Planning:</label>
+      <select>
+        <option>Week 1: Feb 23 - Mar 01</option>
+        <option>Week 2: Mar 02 - Mar 08</option>
+      </select>
+    </div>
+
+    <div class="plan-card">
+      <h2>🚀 My Weekly Mission</h2>
+      
+      <div id="day-list">
+        </div>
+
+      <div class="save-area">
+        <button class="btn-save" onclick="alert('Week Progress Saved!')">Save My Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const list = document.getElementById('day-list');
+    days.forEach(d => {
+      list.innerHTML += `
+        <div class="day-row">
+          <span class="day-name">${d}</span>
+          <input type="text" placeholder="Study goal...">
+          <button class="check-btn" onclick="this.classList.toggle('done')">
+            <i class="fa fa-check"></i>
+          </button>
+        </div>`;
+    });
+  </script>
+</body>
+</html>

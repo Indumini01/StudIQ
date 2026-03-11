@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Scheduler | StudIQ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --glass: rgba(255, 255, 255, 0.15);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    
+    body { background: var(--primary-gradient); min-height: 100vh; color: white; }
+
+    /* --- Navigation Bar --- */
+    header {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 15px 5%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.6rem; font-weight: 700; color: white; text-decoration: none; }
+    .nav-links { list-style: none; display: flex; gap: 20px; }
+    .nav-links a { color: white; text-decoration: none; font-weight: 500; font-size: 0.9rem; }
+
+    /* --- Scheduler UI --- */
+    .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .header-box { text-align: center; margin-bottom: 30px; }
+    
+    .input-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .input-row { display: flex; gap: 10px; margin-bottom: 15px; }
+    select, input[type="number"] { 
+      padding: 12px; border: 2px solid #6c63ff; border-radius: 12px; outline: none; flex: 1;
+    }
+    
+    .add-btn {
+      background: #1dd1a1; color: white; border: none; width: 50px;
+      border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 1.2rem;
+    }
+
+    .generate-btn {
+      width: 100%; background: #6c63ff; color: white; border: none; padding: 15px;
+      border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+      margin-top: 10px; transition: 0.3s;
+    }
+    .generate-btn:hover { background: #5a52e0; transform: translateY(-3px); }
+
+    /* Results Area */
+    .schedule-result {
+      display: none;
+      margin-top: 30px;
+      background: var(--glass);
+      padding: 30px;
+      border-radius: 25px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .task-item {
+      background: white; color: #333; padding: 15px; border-radius: 12px;
+      margin-bottom: 10px; display: flex; justify-content: space-between;
+      border-left: 8px solid #6c63ff;
+    }
+    .break-item {
+      background: #feca57; color: #333; padding: 8px; border-radius: 12px;
+      margin-bottom: 10px; text-align: center; font-weight: 600; font-size: 0.9rem;
+    }
+
+    /* Print & Utility Buttons */
+    .action-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .print-btn { background: #1dd1a1; flex: 1; }
+    .reset-btn { background: #ff6b6b; flex: 1; }
+
+    /* Hides Navbar and Buttons when printing */
+    @media print {
+      header, .input-card, .action-group { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .schedule-result { background: transparent !important; border: none !important; display: block !important; }
+      .task-item { border: 1px solid #ddd !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">📘 StudIQ</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="header-box">
+      <h1>✨ Magic Scheduler</h1>
+      <p>Create your custom study plan in seconds!</p>
+    </div>
+
+    <div class="input-card">
+      <h3 style="margin-bottom: 15px; color: #6c63ff;">Step 1: Add your subjects</h3>
+      <div id="input-list">
+        <div class="input-row">
+          <select class="subj">
+            <option value="" disabled selected>Select Subject</option>
+            <option value="📚 Mathematics">Mathematics</option> 
+            <option value="🧪 Science">Science</option> 
+            <option value="📖 English">English</option> 
+            <option value="🌍 History">History</option> 
+            <option value="🎨 Art">Art</option>
+            <option value="💻 Information Technology">Information Technology</option>
+            <option value="🧠 Computer Science">Computer Science</option>
+            <option value="📊 Statistics">Statistics</option>
+            <option value="📈 Economics">Economics</option>
+            <option value="💼 Business Studies">Business Studies</option>
+            <option value="⚖️ Accounting">Accounting</option>
+            <option value="🧪 Chemistry">Chemistry</option>
+            <option value="🔬 Biology">Biology</option>
+            <option value="⚛️ Physics">Physics</option>
+            <option value="🌐 Geography">Geography</option>
+            <option value="📚 Literature">Literature</option>
+            <option value="📝 Sinhala">Sinhala</option>
+            <option value="🗣️ Tamil">Tamil</option>
+            <option value="🎵 Music">Music</option>
+            <option value="🏃 Physical Education">Physical Education</option>
+            <option value="🏛️ Civics">Civics</option>
+            <option value="🧮 Further Mathematics">Further Mathematics</option>
+            <option value="🔐 Cyber Security">Cyber Security</option>
+            <option value="🤖 Artificial Intelligence">Artificial Intelligence</option>
+            <option value="📱 Mobile App Development">Mobile App Development</option>
+            <option value="➕ other">Other</option>
+
+          </select>
+          <input type="number" placeholder="Hrs" class="hrs" min="1" max="24">
+          <button class="add-btn" onclick="addRow()">+</button>
+        </div>
+      </div>
+      <button class="generate-btn" onclick="generateMagic()">🚀 Generate My Plan</button>
+    </div>
+
+    <div class="schedule-result" id="result-box">
+      <h2 style="text-align: center; margin-bottom: 20px;">📅 My Study Adventure Plan</h2>
+      
+      <div id="schedule-list"></div>
+
+      <div class="action-group">
+        <button class="generate-btn print-btn" onclick="window.print()">
+          <i class="fa fa-print"></i> Print / Save as PDF
+        </button>
+        <button class="generate-btn reset-btn" onclick="location.reload()">
+          <i class="fa fa-rotate-right"></i> Start Over
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function addRow() {
+      const container = document.getElementById('input-list');
+      const row = document.createElement('div');
+      row.className = 'input-row';
+      row.innerHTML = `
+        <select class="subj">
+            <option value="📚 Mathematics">Mathematics</option> 
+            <option value="🧪 Science">Science</option> 
+            <option value="📖 English">English</option> 
+            <option value="🌍 History">History</option> 
+            <option value="🎨 Art">Art</option>
+            <option value="💻 Information Technology">Information Technology</option>
+            <option value="🧠 Computer Science">Computer Science</option>
+            <option value="📊 Statistics">Statistics</option>
+            <option value="📈 Economics">Economics</option>
+            <option value="💼 Business Studies">Business Studies</option>
+            <option value="⚖️ Accounting">Accounting</option>
+            <option value="🧪 Chemistry">Chemistry</option>
+            <option value="🔬 Biology">Biology</option>
+            <option value="⚛️ Physics">Physics</option>
+            <option value="🌐 Geography">Geography</option>
+            <option value="📚 Literature">Literature</option>
+            <option value="📝 Sinhala">Sinhala</option>
+            <option value="🗣️ Tamil">Tamil</option>
+            <option value="🎵 Music">Music</option>
+            <option value="🏃 Physical Education">Physical Education</option>
+            <option value="🏛️ Civics">Civics</option>
+            <option value="🧮 Further Mathematics">Further Mathematics</option>
+            <option value="🔐 Cyber Security">Cyber Security</option>
+            <option value="🤖 Artificial Intelligence">Artificial Intelligence</option>
+            <option value="📱 Mobile App Development">Mobile App Development</option>
+            <option value="➕ other">Other</option>
+        </select>
+        <input type="number" placeholder="Hrs" class="hrs" min="1" max="5">
+        <button class="add-btn" style="background:#ff6b6b" onclick="this.parentElement.remove()">-</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function generateMagic() {
+      const subjects = document.querySelectorAll('.subj');
+      const hours = document.querySelectorAll('.hrs');
+      const list = document.getElementById('schedule-list');
+      const resultBox = document.getElementById('result-box');
+      
+      list.innerHTML = ''; 
+
+      subjects.forEach((s, index) => {
+        if(s.value && hours[index].value) {
+          const task = document.createElement('div');
+          task.className = 'task-item';
+          task.innerHTML = `<span><strong>${s.value}</strong></span> <span>⏰ ${hours[index].value} hr(s)</span>`;
+          list.appendChild(task);
+
+          const breakBlock = document.createElement('div');
+          breakBlock.className = 'break-item';
+          breakBlock.innerHTML = `🌟 15 Min Break Time! 🥤`;
+          list.appendChild(breakBlock);
+        }
+      });
+
+      if(list.innerHTML !== "") {
+        resultBox.style.display = 'block';
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        alert("Please pick a subject first!");
+      }
+    }
+  </script>
+</body>
+</html>

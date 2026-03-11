@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weekly Plan | StudIQ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    
+    body { background: var(--primary-gradient); height: 100vh; display: flex; flex-direction: column; color: white; }
+
+    /* --- Navigation Bar --- */
+    header { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 15px 5%; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.6rem; font-weight: 700; color: white; text-decoration: none; }
+
+    .selection-box { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .roles { display: flex; gap: 30px; margin-top: 40px; }
+    
+    .role-card {
+      background: rgba(255, 255, 255, 0.95); color: #333; padding: 40px; border-radius: 25px; 
+      width: 280px; text-align: center; cursor: pointer; transition: 0.4s; text-decoration: none;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    .role-card:hover { transform: translateY(-15px); }
+    .role-card i { font-size: 4rem; color: #6c63ff; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="#" class="logo">📘 StudIQ</a>
+      <a href="dashboard.html" style="color:white; text-decoration:none;">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <div class="selection-box">
+    <h1>Who is planning the week?</h1>
+    <div class="roles">
+      <a href="weekly-child.html" class="role-card">
+        <i class="fa-solid fa-child"></i>
+        <h3>Children</h3>
+        <p>Set goals & win rewards!</p>
+      </a>
+      <a href="weekly-parent.html" class="role-card">
+        <i class="fa fa-user-tie"></i>
+        <h3>Parents</h3>
+        <p>Review & support kids!</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

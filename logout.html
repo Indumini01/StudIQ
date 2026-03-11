@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logged Out | StudIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --purple: #6c63ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: var(--primary-gradient);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .logout-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            color: #333;
+            max-width: 450px;
+            width: 90%;
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: #f1f3ff;
+            color: var(--purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 25px;
+        }
+
+        h2 { color: #1e3a8a; margin-bottom: 10px; font-weight: 700; }
+        p { color: #666; margin-bottom: 30px; line-height: 1.6; }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--purple);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: #5a52e0;
+            box-shadow: 0 15px 25px rgba(108, 99, 255, 0.3);
+        }
+
+        .timer-text {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logout-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+        <h2>See you soon!</h2>
+        <p>You have been successfully logged out of StudIQ. Your study progress has been saved safely.</p>
+        
+        <a href="login.html" class="btn-primary">Login Again</a>
+
+        <div class="timer-text">
+            Redirecting to home in <span id="countdown">5</span> seconds...
+        </div>
+    </div>
+
+    <script>
+        // Automatic redirection to index.html after 5 seconds
+        let seconds = 5;
+        const countdownEl = document.getElementById('countdown');
+
+        const timer = setInterval(() => {
+            seconds--;
+            countdownEl.textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(timer);
+                window.location.href = 'index.html';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

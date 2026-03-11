@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Progress | StudIQ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    
+    body { 
+      background: var(--primary-gradient); 
+      height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      color: white; 
+      overflow: hidden; 
+    }
+
+    header { 
+      background: rgba(255, 255, 255, 0.1); 
+      backdrop-filter: blur(10px); 
+      padding: 15px 5%; 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+    }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { color: white; font-weight: 700; text-decoration: none; font-size: 1.4rem; }
+
+    .main-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* View Switcher */
+    .view-switcher {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px;
+      border-radius: 50px;
+      display: flex;
+      gap: 5px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .view-btn {
+      padding: 10px 25px;
+      border-radius: 50px;
+      border: none;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .view-btn.active { background: white; color: #6c63ff; }
+
+    /* Progress Card */
+    .progress-card {
+      background: white;
+      color: #333;
+      width: 100%;
+      max-width: 850px;
+      border-radius: 30px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-height: 80vh;
+    }
+
+    .chart-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #eee;
+    }
+
+    /* Circular Progress */
+    .circle-wrap {
+      width: 150px; height: 150px;
+      background: #f0f0f0; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; margin-bottom: 15px;
+      border: 8px solid #6c63ff;
+    }
+    .circle-wrap span { font-size: 2rem; font-weight: 700; color: #6c63ff; }
+
+    /* Task List */
+    .stats-details { display: flex; flex-direction: column; gap: 15px; }
+    .stat-item {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bar-container { width: 100%; background: #eee; height: 10px; border-radius: 10px; margin-top: 5px; }
+    .bar-fill { height: 100%; background: #1dd1a1; border-radius: 10px; width: 75%; }
+
+    .update-btn {
+      grid-column: span 2;
+      background: #6c63ff;
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="dashboard.html" class="logo">📘 StudIQ Progress</a>
+      <div class="nav-links">
+        <a href="dashboard.html" style="color:white; text-decoration:none;">Dashboard</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <div class="view-switcher">
+      <button class="view-btn active" onclick="switchView('Daily', this)">Daily</button>
+      <button class="view-btn" onclick="switchView('Weekly', this)">Weekly</button>
+      <button class="view-btn" onclick="switchView('Monthly', this)">Monthly</button>
+    </div>
+
+    <div class="progress-card">
+      <div class="chart-box">
+        <h3 id="view-title" style="margin-bottom: 20px;">Your Daily Score</h3>
+        <div class="circle-wrap">
+          <span id="score-num">75%</span>
+        </div>
+        <p style="color: #777;">Great job! You are almost there.</p>
+      </div>
+
+      <div class="stats-details">
+        <h3>Subject Breakdown</h3>
+        <div class="stat-item">
+          <div style="width: 100%;">
+            <div style="display: flex; justify-content: space-between;">
+              <span>Mathematics</span>
+              <span style="font-weight: bold;">90%</span>
+            </div>
+            <div class="bar-container"><div class="bar-fill" style="width: 90%;"></div></div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div style="width: 100%;">
+            <div style="display: flex; justify-content: space-between;">
+              <span>Science</span>
+              <span style="font-weight: bold;">60%</span>
+            </div>
+            <div class="bar-container"><div class="bar-fill" style="width: 60%; background: #feca57;"></div></div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div style="width: 100%;">
+            <div style="display: flex; justify-content: space-between;">
+              <span>English</span>
+              <span style="font-weight: bold;">40%</span>
+            </div>
+            <div class="bar-container"><div class="bar-fill" style="width: 40%; background: #ff6b6b;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="update-btn" onclick="updateToday()">✨ Update My Progress Today</button>
+    </div>
+  </main>
+
+  <script>
+    function switchView(type, btn) {
+      // Update Buttons
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Update Data labels
+      document.getElementById('view-title').innerText = `Your ${type} Score`;
+      
+      // Randomize numbers to show "system logic" working
+      const newScore = Math.floor(Math.random() * 40) + 60;
+      document.getElementById('score-num').innerText = newScore + "%";
+    }
+
+    function updateToday() {
+      let completed = prompt("How many tasks did you finish today?");
+      if(completed) {
+        alert("Awesome! System is calculating your new score...");
+        location.reload(); 
+      }
+    }
+  </script>
+</body>
+</html>

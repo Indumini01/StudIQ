@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | StudIQ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .auth-section {
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5f7ff 0%, #c3dafe 100%);
+    }
+    .auth-card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+    .auth-card h2 { color: #6c63ff; margin-bottom: 20px; }
+    .input-group { position: relative; margin-bottom: 15px; text-align: left; }
+    .input-group i { position: absolute; left: 15px; top: 42px; color: #6c63ff; }
+    .input-group input {
+      width: 100%;
+      padding: 12px 15px 12px 40px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-top: 5px;
+      outline: none;
+    }
+    .auth-btn {
+      width: 100%;
+      padding: 12px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+    .auth-btn:hover { background: #5a52e0; }
+    .error-msg {
+      color: #e74c3c;
+      background: #fdf2f2;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">📘 StudIQ</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="login.html">Login</a></li> 
+        <li><a href="signup.html" class="btn-primary">Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="auth-section">
+    <div class="auth-card">
+      <h2>Join StudIQ Today</h2>
+      <p style="color: #666; margin-bottom: 20px;">Create an account to start planning smarter.</p>
+      
+      <div id="error-box" class="error-msg"></div>
+
+      <form action="signup.php" method="POST" id="signupForm">
+        <div class="input-group">
+          <label>Full Name</label>
+          <i class="fa fa-user"></i>
+          <input type="text" name="fullname" placeholder="John Doe" required>
+        </div>
+
+        <div class="input-group">
+          <label>Email Address</label>
+          <i class="fa fa-envelope"></i>
+          <input type="email" name="email" id="email" placeholder="name@email.com" required>
+        </div>
+        
+        <div class="input-group">
+          <label>Password</label>
+          <i class="fa fa-lock"></i>
+          <input type="password" name="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <i class="fa fa-shield-halved"></i>
+          <input type="password" id="confirm_password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="auth-btn">Create Account</button>
+      </form>
+
+      <p style="margin-top: 20px;">Already have an account? <a href="login.html" style="color: #6c63ff; font-weight:600;">Login Here</a></p>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        const errorBox = document.getElementById('error-box');
+
+        // Validation 1: Password Length
+        if (password.length < 6) {
+            e.preventDefault();
+            errorBox.textContent = "Security alert: Password must be at least 6 characters.";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        // Validation 2: Passwords Match
+        if (password !== confirm) {
+            e.preventDefault();
+            errorBox.textContent = "Error: Passwords do not match!";
+            errorBox.style.display = "block";
+        } else {
+            errorBox.style.display = "none";
+        }
+    });
+  </script>
+</body>
+</html>

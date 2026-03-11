@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | StudIQ</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <style>
+    /* ========================= THEME VARIABLES ========================= */
+    :root {
+      --indigo: #1e3a8a;
+      --purple: #6c63ff;
+      --gradient: linear-gradient(135deg, #6c63ff 0%, #4e44e7 100%);
+      --white: #ffffff;
+      --soft-bg: #f8faff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: var(--soft-bg); color: var(--indigo); overflow-x: hidden; }
+
+    /* ========================= NAVBAR ========================= */
+    .main-header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      position: sticky; top: 0; z-index: 1000;
+      border-bottom: 1px solid #eee;
+    }
+    .navbar {
+      width: 90%; max-width: 1200px;
+      margin: auto; display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 1.6rem; font-weight: 800; color: var(--purple); text-decoration: none; }
+    .nav-right-group { display: flex; align-items: center; gap: 30px; }
+    .nav-links { list-style: none; display: flex; gap: 20px; align-items: center; }
+    .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--purple); }
+
+    .utility-btns { display: flex; align-items: center; gap: 20px; padding-left: 20px; border-left: 1px solid #eee; }
+    .settings-icon-btn { font-size: 1.3rem; color: #555; transition: 0.3s; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .settings-icon-btn:hover { background: #f0f0ff; color: var(--purple); transform: rotate(90deg); }
+    .nav-btn { background: var(--purple); color: white !important; padding: 10px 22px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3); }
+
+    /* ========================= ABOUT HERO ========================= */
+    .about-hero {
+      padding: 100px 10%; background: var(--gradient); color: white;
+      text-align: center; clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+    .about-hero h1 { font-size: 3.5rem; font-weight: 800; }
+    .about-hero h1 span { color: #feca57; }
+    .about-hero p { max-width: 700px; margin: 20px auto; opacity: 0.9; font-size: 1.2rem; }
+
+    /* ========================= MISSION ========================= */
+    .mission-section { display: flex; align-items: center; gap: 60px; padding: 100px 10%; flex-wrap: wrap; }
+    .mission-text { flex: 1; min-width: 300px; }
+    .mission-text h2 { font-size: 2.5rem; margin-bottom: 20px; }
+    .mission-text h2 span { color: var(--purple); }
+    .mission-image { flex: 1; min-width: 300px; text-align: center; }
+    .mission-image img { width: 100%; max-width: 450px; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1)); }
+
+    /* ========================= STATS ========================= */
+    .stats-container {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px; padding: 60px 10%; background: var(--indigo); color: white; text-align: center;
+    }
+    .stat-box h2 { font-size: 3rem; font-weight: 800; color: #feca57; }
+    .stat-box p { font-weight: 600; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ========================= TEAM ========================= */
+    .team-section { padding: 100px 10%; text-align: center; background: #f8faff; }
+    .team-section h2 { font-size: 2.5rem; margin-bottom: 50px; }
+    .team-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .team-card {
+      background: white; padding: 40px; border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.05); width: 280px; transition: 0.3s;
+    }
+    .team-card:hover { transform: translateY(-10px); }
+    .team-card img { width: 120px; height: 120px; border-radius: 50%; margin-bottom: 20px; border: 5px solid #f0f0ff; }
+
+    /* ========================= FOOTER ========================= */
+    .site-footer { background: var(--indigo); color: white; padding: 80px 10% 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+    .logo-white { font-size: 1.8rem; font-weight: 800; margin-bottom: 15px; }
+    .footer-links h4 { margin-bottom: 20px; }
+    .footer-links a { display: block; color: #a0a0ba; text-decoration: none; margin-bottom: 10px; transition: 0.3s; cursor: pointer; }
+    .footer-links a:hover { color: white; padding-left: 5px; }
+    .footer-copy { text-align: center; padding-top: 40px; margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.5; font-size: 0.8rem; }
+
+    /* ========================= MODAL ========================= */
+    .legal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
+      display: none; justify-content: center; align-items: center; z-index: 9999;
+    }
+    .legal-content {
+      background: white; padding: 40px; border-radius: 30px;
+      width: 90%; max-width: 550px; position: relative; animation: popUp 0.3s ease-out;
+    }
+    @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .close-legal { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #888; }
+    .modal-btn { width: 100%; padding: 15px; background: var(--purple); color: white; border: none; border-radius: 12px; font-weight: 700; margin-top: 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">📘 StudIQ</a>
+      <div class="nav-right-group">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="utility-btns">
+          <a href="settings.html" class="settings-icon-btn"><i class="fa-solid fa-gear"></i></a>
+          <a href="login.html" style="text-decoration:none; color:#555; font-weight:600;">Login</a>
+          <a href="signup.html" class="nav-btn">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="about-hero">
+    <div data-aos="fade-up">
+      <h1>Our Mission at <span>StudIQ</span></h1>
+      <p>We are a team of educators and developers dedicated to helping students bridge the gap between hard work and smart work through AI-driven productivity.</p>
+    </div>
+  </section>
+
+  <section class="mission-section">
+    <div class="mission-image" data-aos="fade-right">
+       <img src="https://illustrations.popsy.co/purple/creative-work.svg" alt="Studying Illustration">
+    </div>
+    <div class="mission-text" data-aos="fade-left">
+      <h2>Why we <span>started</span></h2>
+      <p>StudIQ was born out of a simple observation: students are more overwhelmed than ever. Time management is the #1 hurdle to academic success.</p>
+      <br>
+      <p>Our platform doesn't just list tasks; it understands them. We use smart algorithms to decide <strong>when</strong> you should study, allowing you to focus on <strong>what</strong> you are learning.</p>
+    </div>
+  </section>
+
+  <div class="stats-container">
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="100">
+      <h2>10k+</h2>
+      <p>Active Students</p>
+    </div>
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="200">
+      <h2>50k+</h2>
+      <p>Schedules Created</p>
+    </div>
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="300">
+      <h2>95%</h2>
+      <p>Success Rate</p>
+    </div>
+  </div>
+
+  <section class="team-section">
+    <h2 data-aos="fade-up">Meet the Visionaries</h2>
+    <div class="team-grid">
+      <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Founder">
+        <h3>Alex Rivera</h3>
+        <p>Founder & Lead Dev</p>
+      </div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka" alt="AI Specialist">
+        <h3>Sarah Chen</h3>
+        <p>AI Specialist</p>
+      </div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jack" alt="UX Designer">
+        <h3>James Bond</h3>
+        <p>UX Designer</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-white">📘 StudIQ</div>
+        <p>Empowering the next generation of top students through technology and discipline.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="calendar.html">Schedule</a>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <a onclick="openLegal('privacy')">Privacy Policy</a>
+        <a onclick="openLegal('terms')">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-copy">&copy; 2026 StudIQ Platform. All rights reserved.</div>
+  </footer>
+
+  <div id="legalModal" class="legal-overlay">
+    <div class="legal-content">
+      <span class="close-legal" onclick="closeLegal()">&times;</span>
+      <div id="legalContentArea"></div>
+      <button class="modal-btn" onclick="closeLegal()">I Agree</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+
+    function openLegal(type) {
+      const modal = document.getElementById('legalModal');
+      const area = document.getElementById('legalContentArea');
+      if(type === 'privacy') {
+        area.innerHTML = "<h2>Privacy Policy</h2><br><p>Your data is encrypted and used only to power your personalized study dashboard. We do not sell student information to third parties.</p>";
+      } else {
+        area.innerHTML = "<h2>Terms of Use</h2><br><p>By using StudIQ, you agree to follow academic integrity guidelines and use the AI tools as a supplement to your own learning.</p>";
+      }
+      modal.style.display = 'flex';
+    }
+
+    function closeLegal() { document.getElementById('legalModal').style.display = 'none'; }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('legalModal');
+      if (event.target == modal) { closeLegal(); }
+    }
+  </script>
+</body>
+</html>

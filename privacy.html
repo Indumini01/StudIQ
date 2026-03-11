@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Privacy Controls | StudIQ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+      --glass: rgba(255, 255, 255, 0.95);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: var(--primary-gradient); height: 100vh; overflow: hidden; display: flex; flex-direction: column; color: white; }
+
+    header { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 15px 5%; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { color: white; font-weight: 700; text-decoration: none; }
+
+    .main-grid { display: grid; grid-template-columns: 260px 1fr; flex-grow: 1; overflow: hidden; }
+    .sidebar { background: rgba(0, 0, 0, 0.15); padding: 30px 20px; border-right: 1px solid rgba(255, 255, 255, 0.1); }
+    .sidebar-menu { list-style: none; }
+    .sidebar-menu li { margin-bottom: 8px; border-radius: 10px; }
+    .sidebar-menu li a { display: block; padding: 12px; color: white; text-decoration: none; }
+    .sidebar-menu li.active { background: white; }
+    .sidebar-menu li.active a { color: #667eea; font-weight: 600; }
+
+    .content { padding: 40px; overflow-y: auto; color: #333; }
+    .control-card { background: var(--glass); padding: 30px; border-radius: 25px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    
+    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+    .switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: #1dd1a1; }
+    input:checked + .slider:before { transform: translateX(26px); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar"><a href="parents.html" class="logo">📘 StudIQ Privacy</a></nav>
+  </header>
+  <div class="main-grid">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li><a href="parents.html"><i class="fa fa-chart-line"></i> Overview</a></li>
+        <li><a href="study-history.html"><i class="fa fa-history"></i> Study History</a></li>
+        <li class="active"><a href="privacy.html"><i class="fa fa-shield-halved"></i> Privacy Controls</a></li>
+        <li><a href="rewards.html"><i class="fa fa-trophy"></i> Rewards</a></li>
+      </ul>
+    </aside>
+    <main class="content">
+      <div class="control-card">
+        <h2>🛡️ Safety & Focus</h2>
+        <div class="setting-row">
+          <div><h4>Smart Website Blocker</h4><p style="font-size:0.8rem; color:#666;">Blocks YouTube & Social Media during study hours</p></div>
+          <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div><h4>Data Sharing</h4><p style="font-size:0.8rem; color:#666;">Keep all study logs private to this account</p></div>
+          <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div><h4>Weekly Email Reports</h4><p style="font-size:0.8rem; color:#666;">Receive Sunday summaries of progress</p></div>
+          <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+        </div>
+        <button style="margin-top:20px; padding:12px 25px; border-radius:10px; border:none; background:#667eea; color:white; font-weight:700; cursor:pointer;">Save Changes</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

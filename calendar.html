@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calendar | StudIQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+    
+    <style>
+        :root {
+            --primary: #6c63ff;
+            --secondary: #1e3a8a;
+            --gradient: linear-gradient(135deg, #6c63ff 0%, #4e44e7 100%);
+            --bg: #f8faff;
+        }
+
+        body { 
+            background: radial-gradient(at 0% 0%, rgba(108, 99, 255, 0.08) 0px, transparent 50%), #f8faff;
+            height: 100vh; display: flex; flex-direction: column; overflow: hidden; 
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ========================= NAVBAR ========================= */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 15px 5%;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .nav-links { list-style: none; display: flex; gap: 25px; align-items: center; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 0.9rem; }
+        .nav-links a.active { color: var(--primary); }
+        .nav-btn { background: var(--primary); color: white !important; padding: 8px 20px; border-radius: 12px; }
+
+        /* ========================= LAYOUT ========================= */
+        .main-layout { display: flex; flex-grow: 1; padding: 25px 5%; gap: 30px; overflow: hidden; }
+
+        /* ========================= USER-FRIENDLY SIDEBAR ========================= */
+        .sidebar {
+            width: 320px; background: white; border-radius: 30px; padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03); border: 1px solid rgba(108, 99, 255, 0.1);
+            display: flex; flex-direction: column;
+        }
+        .sidebar-header h4 { color: var(--secondary); font-size: 1.2rem; margin-bottom: 5px; }
+        .sidebar-header p { font-size: 0.8rem; color: #888; margin-bottom: 25px; }
+
+        /* Progress Bar */
+        .progress-container { margin-bottom: 30px; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: var(--secondary); margin-bottom: 8px; }
+        .progress-bar { width: 100%; height: 8px; background: #f1f3ff; border-radius: 10px; overflow: hidden; }
+        .progress-fill { width: 0%; height: 100%; background: var(--gradient); transition: 0.5s ease; }
+
+        /* Quick Actions */
+        .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
+        .action-card {
+            background: #f8faff; border: 1px solid #f1f3ff; padding: 15px; 
+            border-radius: 15px; cursor: pointer; display: flex; flex-direction: column;
+            align-items: center; gap: 8px; transition: 0.3s;
+        }
+        .action-card i { color: var(--primary); font-size: 1.2rem; }
+        .action-card span { font-size: 0.75rem; font-weight: 600; color: #555; }
+        .action-card:hover { background: var(--primary); border-color: var(--primary); }
+        .action-card:hover i, .action-card:hover span { color: white; }
+
+        /* Guide */
+        .guide-box h5 { font-size: 0.9rem; margin-bottom: 15px; color: var(--secondary); }
+        .guide-step { display: flex; gap: 12px; margin-bottom: 15px; align-items: flex-start; }
+        .step-num { 
+            background: #f1f3ff; color: var(--primary); width: 24px; height: 24px; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+        }
+        .guide-step p { font-size: 0.8rem; color: #666; line-height: 1.4; }
+
+        /* ========================= CALENDAR ========================= */
+        .calendar-wrapper { 
+            flex-grow: 1; background: white; border-radius: 30px; padding: 30px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.02);
+            overflow: hidden;
+        }
+
+        /* ========================= MODAL ========================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(30, 58, 138, 0.4); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-content {
+            background: white; padding: 40px; border-radius: 25px; width: 400px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15); text-align: center;
+            animation: modalFadeIn 0.4s ease;
+        }
+        @keyframes modalFadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-content input { width: 100%; padding: 12px; margin: 20px 0; border: 2px solid #f1f3ff; border-radius: 12px; font-family: 'Poppins'; }
+        .modal-footer { display: flex; justify-content: space-between; gap: 10px; }
+        .modal-footer button { flex: 1; padding: 12px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-danger { background: #ffeded; color: #ff6b6b; }
+        .btn-secondary { background: #f1f3ff; color: #555; }
+
+        /* FullCalendar Design Overrides */
+        .fc .fc-toolbar-title { color: var(--secondary); font-weight: 800; }
+        .fc .fc-button-primary { background: #f1f3ff !important; color: var(--primary) !important; border: none !important; border-radius: 10px !important; text-transform: capitalize; padding: 8px 15px !important; }
+        .fc .fc-button-active { background: var(--primary) !important; color: white !important; }
+        .fc-event { background: var(--gradient) !important; border: none !important; padding: 4px 8px !important; border-radius: 6px !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">📘 StudIQ</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="calendar.html" class="active">Calendar</a></li>
+                <li><a href="login.html" class="nav-btn">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar" data-aos="fade-right">
+            <div class="sidebar-header">
+                <h4><i class="fa fa-rocket"></i> Plan Your Day</h4>
+                <p>Stay on top of your goals</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Daily Goal</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="action-card" id="viewDay"><i class="fa fa-clock"></i><span>Day</span></button>
+                <button class="action-card" id="viewMonth"><i class="fa fa-calendar-alt"></i><span>Month</span></button>
+            </div>
+
+            <div class="guide-box">
+                <h5>Quick Guide</h5>
+                <div class="guide-step"><div class="step-num">1</div><p>Drag on calendar to block study time</p></div>
+                <div class="guide-step"><div class="step-num">2</div><p>Click any block to edit or delete</p></div>
+            </div>
+        </aside>
+
+        <main class="calendar-wrapper" data-aos="fade-up">
+            <div id='calendar'></div>
+        </main>
+    </div>
+
+    <div id="eventModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Edit Session</h3>
+            <input type="text" id="eventInput" placeholder="Enter Subject Name...">
+            <div class="modal-footer">
+                <button onclick="closeModal()" class="btn-secondary">Cancel</button>
+                <button id="deleteEventBtn" class="btn-danger">Delete</button>
+                <button id="saveEventBtn" class="btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({ duration: 1000, once: true });
+
+            var calendarEl = document.getElementById('calendar');
+            var modal = document.getElementById('eventModal');
+            var input = document.getElementById('eventInput');
+            var currentInfo = null; 
+            var isEditMode = false;
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                height: '100%',
+                headerToolbar: { left: 'today prev,next', center: 'title', right: '' },
+                selectable: true, editable: true,
+                select: function(info) {
+                    isEditMode = false; currentInfo = info;
+                    showModal("Add New Session", "");
+                },
+                eventClick: function(info) {
+                    isEditMode = true; currentInfo = info;
+                    showModal("Edit Session", info.event.title);
+                },
+                eventsSet: updateProgress // Auto-update progress bar when events change
+            });
+
+            calendar.render();
+
+            // SIDEBAR BUTTONS
+            document.getElementById('viewDay').onclick = () => calendar.changeView('timeGridDay');
+            document.getElementById('viewMonth').onclick = () => calendar.changeView('dayGridMonth');
+
+            function showModal(header, val) {
+                document.getElementById('modalTitle').innerText = header;
+                input.value = val;
+                modal.style.display = 'flex';
+                document.getElementById('deleteEventBtn').style.display = isEditMode ? 'block' : 'none';
+                input.focus();
+            }
+
+            window.closeModal = function() {
+                modal.style.display = 'none';
+                calendar.unselect();
+            };
+
+            document.getElementById('saveEventBtn').onclick = function() {
+                var title = input.value.trim();
+                if (title) {
+                    if (isEditMode) {
+                        currentInfo.event.setProp('title', title);
+                    } else {
+                        calendar.addEvent({ title: title, start: currentInfo.startStr, end: currentInfo.endStr });
+                    }
+                    closeModal();
+                    updateProgress();
+                }
+            };
+
+            document.getElementById('deleteEventBtn').onclick = function() {
+                if (isEditMode) {
+                    currentInfo.event.remove();
+                    closeModal();
+                    updateProgress();
+                }
+            };
+
+            function updateProgress() {
+                var eventsCount = calendar.getEvents().length;
+                var dailyGoal = 6; // Goal is 6 study blocks
+                var percent = Math.min((eventsCount / dailyGoal) * 100, 100);
+                document.getElementById('progressBar').style.width = percent + '%';
+                document.getElementById('progressText').innerText = Math.round(percent) + '%';
+            }
+        });
+    </script>
+</body>
+</html>
