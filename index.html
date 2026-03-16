@@ -223,9 +223,14 @@
     </div>
   </div>
 
+  <script src="studiq-backend/studiq-api.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <script>
     AOS.init({ duration: 800, once: true });
+
+    // ========================= CHATBOT STATE =========================
+    let conversationHistory = [];
+    let isLoadingResponse = false;
 
     // LEGAL MODAL LOGIC
     function openLegal(type) {
@@ -241,22 +246,88 @@
 
     function closeLegal() { document.getElementById('legalModal').style.display = 'none'; }
 
-    // CHATBOT LOGIC (REPLACE WITH YOUR KEY)
+    // ========================= CHATBOT LOGIC =========================
     function toggleChat() {
       const cb = document.getElementById("chatbot");
       cb.style.display = (cb.style.display === "flex") ? "none" : "flex";
+      if (cb.style.display === "flex") {
+        document.getElementById("userInput").focus();
+      }
     }
 
     async function sendMessage() {
       const input = document.getElementById("userInput");
       const body = document.getElementById("chatBody");
       const userText = input.value.trim();
-      if (!userText) return;
-      body.innerHTML += `<div class="user-msg">${userText}</div>`;
+
+      if (!userText || isLoadingResponse) return;
+
+      // Show user message
+      body.innerHTML += `<div class="user-msg">${escapeHtml(userText)}</div>`;
       input.value = "";
       body.scrollTop = body.scrollHeight;
-      // Note: Add your Gemini fetch logic here if needed!
+
+      // Add to conversation history
+      conversationHistory.push({ role: 'user', content: userText });
+
+      // Show typing indicator
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'bot-msg';
+      typingDiv.id = 'typing-indicator';
+      typingDiv.textContent = 'Thinking...';
+      body.appendChild(typingDiv);
+      body.scrollTop = body.scrollHeight;
+
+      isLoadingResponse = true;
+
+      try {
+        // Call Groq API through StudIQ
+        const result = await StudIQ.sendMessage(userText, conversationHistory);
+
+        // Remove typing indicator
+        const typing = document.getElementById('typing-indicator');
+        if (typing) typing.remove();
+
+        if (result.success) {
+          // Show bot response
+          const botReply = result.reply;
+          body.innerHTML += `<div class="bot-msg">${escapeHtml(botReply)}</div>`;
+
+          // Add to conversation history
+          conversationHistory.push({ role: 'assistant', content: botReply });
+        } else {
+          body.innerHTML += `<div class="bot-msg" style="background:#fee; color:#c00;">❌ ${escapeHtml(result.error)}</div>`;
+        }
+      } catch (error) {
+        // Remove typing indicator
+        const typing = document.getElementById('typing-indicator');
+        if (typing) typing.remove();
+
+        body.innerHTML += `<div class="bot-msg" style="background:#fee; color:#c00;">❌ Error: ${escapeHtml(error.message)}</div>`;
+      }
+
+      body.scrollTop = body.scrollHeight;
+      isLoadingResponse = false;
     }
+
+    // Helper to prevent XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Allow Enter key to send message
+    document.addEventListener('DOMContentLoaded', function() {
+      const input = document.getElementById('userInput');
+      if (input) {
+        input.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter' && !isLoadingResponse) {
+            sendMessage();
+          }
+        });
+      }
+    });
 
     window.onclick = function(event) {
       const modal = document.getElementById('legalModal');

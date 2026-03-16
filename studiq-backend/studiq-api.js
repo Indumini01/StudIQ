@@ -4,7 +4,7 @@
 //  Adjust API_BASE to match your server path.
 // ================================================================
 
-const API_BASE = 'http://localhost/studiq-backend/api'; // <- CHANGE in production
+const API_BASE = 'http://localhost:8000/studiq-backend/api'; // <- CHANGE in production
 
 const StudIQ = {
 
@@ -92,6 +92,39 @@ const StudIQ = {
     removeReward(id)         { return this.request('/rewards/store.php?id=' + id, 'DELETE'); },
     redeemReward(reward_id)  { return this.request('/rewards/redeem.php', 'POST', { reward_id }); },
     getRedemptions()         { return this.request('/rewards/redeem.php'); },
+
+    // ── Chatbot (Groq API via Backend) ──────────────────────────
+    async sendMessage(message, conversationHistory = []) {
+        try {
+            const response = await fetch(API_BASE + '/chatbot/chat.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: message,
+                    history: conversationHistory
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Chatbot request failed');
+            }
+
+            return {
+                success: true,
+                reply: data.reply,
+                usage: data.usage
+            };
+        } catch (error) {
+            return {
+                success: false,
+                error: error.message
+            };
+        }
+    }
 };
 
 // ── Auth guard ── add this snippet to every protected page ──────
